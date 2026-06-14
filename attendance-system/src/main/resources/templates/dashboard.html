@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>系统首页</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <div class="p-4 mb-4 bg-light rounded-3">
+        <h2>欢迎，<span th:text="${username}">用户</span></h2>
+        <p class="lead">班级考勤管理系统 — 西南财经大学 JAVA EE 开发实践课程综合作品</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">考勤打卡</h5>
+                    <p class="card-text">选择课程并完成课堂考勤打卡。</p>
+                    <a href="/attendance/checkIn" class="btn btn-primary">去打卡</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">考勤记录</h5>
+                    <p class="card-text">查看历史打卡记录与出勤统计。</p>
+                    <a href="/attendance/list" class="btn btn-success">查看记录</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" th:if="${isTeacher}">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">学生管理</h5>
+                    <p class="card-text">管理学生信息，支持增删改查。</p>
+                    <a href="/student/list" class="btn btn-warning">学生管理</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>考勤打卡</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <h2 class="mb-4">考勤打卡</h2>
+    <div th:if="${successMsg}" class="alert alert-success" th:text="${successMsg}"></div>
+    <div th:if="${errorMsg}" class="alert alert-danger" th:text="${errorMsg}"></div>
+
+    <div th:if="${currentStudent == null}" class="alert alert-warning">
+        未找到您的学生信息，请先 <a th:href="@{/register}">注册</a> 或联系教师添加。
+    </div>
+
+    <div class="card shadow-sm" th:if="${currentStudent != null}">
+        <div class="card-body">
+            <form th:action="@{/attendance/checkIn}" method="post">
+                <div class="mb-3">
+                    <label class="form-label">学号</label>
+                    <input type="text" class="form-control" th:value="${studentNo}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">姓名</label>
+                    <select class="form-select" name="studentId" required>
+                        <option value="">请选择姓名</option>
+                        <option th:each="student : ${students}"
+                                th:value="${student.id}"
+                                th:text="${student.name + '（' + student.studentNo + '）'}"
+                                th:selected="${currentStudent != null and currentStudent.id == student.id}">
+                        </option>
+                    </select>
+                    <div class="form-text">请选择与登录学号对应的姓名</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">选择课程</label>
+                    <select class="form-select" name="courseId" required>
+                        <option value="">请选择课程</option>
+                        <option th:each="course : ${courses}"
+                                th:value="${course.id}"
+                                th:text="${course.name + ' - ' + course.classroom + ' (' + course.startTime + '-' + course.endTime + ')'}">
+                        </option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">打卡时间</label>
+                    <input type="text" class="form-control"
+                           th:value="${#temporals.format(now, 'yyyy-MM-dd HH:mm:ss')}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">备注</label>
+                    <textarea class="form-control" name="remark" rows="3" placeholder="可选填写备注"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">提交打卡</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

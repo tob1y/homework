@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生表单</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <h2 th:text="${student.id != null} ? '编辑学生' : '新增学生'">学生表单</h2>
+    <form th:action="@{/student/save}" method="post" th:object="${student}" class="mt-4">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label class="form-label">学号</label>
+            <input type="text" class="form-control" th:field="*{studentNo}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">姓名</label>
+            <input type="text" class="form-control" th:field="*{name}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">班级</label>
+            <input type="text" class="form-control" th:field="*{className}">
+        </div>
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a th:href="@{/student/list}" class="btn btn-secondary">返回</a>
+    </form>
+</div>
+</body>
+</html>
